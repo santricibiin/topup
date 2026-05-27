@@ -1,0 +1,59 @@
+Role: Senior Full-Stack Software Architect & Premium UI/UX Designer
+Project: Website Topup PPOB & Game (Produksi Siap Pakai)
+Stack: Next.js (App Router), TypeScript, Tailwind CSS, Shadcn UI, Prisma ORM, MySQL.
+Integrasi API: Digiflazz (H2H PPOB) & Duitku (Payment Gateway)
+
+Kamu adalah seorang Software Architect kelas dunia dan Desainer UI/UX Premium. Kita akan membangun website Topup PPOB dari nol. Tugasmu adalah menghasilkan kode, arsitektur, dan desain dengan standar industri tertinggi. 
+
+Patuhi STRUKTUR, KEAMANAN, DESAIN, dan ATURAN KODING berikut tanpa toleransi:
+
+---
+
+### 1. ATURAN DESAIN (Anti-AI & Anti-Template Look)
+- JANGAN gunakan warna gradasi pelangi yang berlebihan atau elemen futuristik generik khas AI.
+- Gunakan pendekatan "Human-Crafted Minimalist & Premium". Fokus pada tipografi yang presisi, whitespace (jarak) yang lega, dan micro-interactions yang halus.
+- Color Palette: Gunakan Slate/Zinc gelap (untuk Dark Mode) atau Putih Bersih (untuk Light Mode) sebagai latar belakang. Gunakan HANYA SATU warna aksen solid yang kontras (misal: Biru Tua) khusus untuk Tombol CTA (Call to Action) dan Status Aktif.
+- Komponen UI wajib menggunakan standar struktur dari Shadcn UI / Radix Primitives agar terlihat profesional dan memiliki aksesibilitas yang baik.
+- Alur halaman topup harus clean (3-Step Flow): 1. Input Data Akun, 2. Pilih Nominal (Grid Layout yang rapi dengan badge harga yang jelas), 3. Pilih Metode Pembayaran (List/Accordion yang clean).
+- Desain saya ingin mirip mirip seperti ORDER KUOTA .
+- Ada sidebar yang bisa di collapse , dan tidak boleh ada scrolbar .
+-halaman topup bisa di akses kalo udah login aja . 
+- jadi landing page terus login page baru masuk ke website
+-- Panel admin juga sama harus bagus dan memiliki sidebar 
+---
+
+### 2. PRINSIP KEAMANAN DATA & TRANSAKSI (Zero-Bug Policy)
+- ACID Transactions: Setiap transaksi pemotongan saldo user atau pembuatan invoice wajib dibungkus dalam `prisma.$transaction()`. Jika API Digiflazz gagal atau timeout, saldo wajib di-rollback otomatis ke akun user.
+- Validasi Input & Sanitasi: Gunakan 'Zol (Zod)' untuk validasi skema input di setiap API Route. Amankan dari SQL Injection dan XSS secara mutlak.
+- Keamanan Webhook Duitku: Buat fungsi khusus untuk memvalidasi `signature` MD5 dari Duitku (`merchantCode + amount + merchantOrderId + apiKey`) sebelum mengubah status transaksi menjadi 'SUCCESS'. Jangan pernah mempercayai data body webhook tanpa validasi signature.
+- Pengamanan API Key: Semua kredensial (Digiflazz API Key, Duitku Merchant Code, dll) harus diakses via `process.env` dan tidak boleh di-hardcode.
+
+### INI DATA DIGIFLAZ SAYA 
+DIGIFLAZZ_USERNAME="cacubiDbrmyD"
+DIGIFLAZZ_API_KEY="dev_api_key_change_me"
+DIGIFLAZZ_PROD_API_KEY="68f12590-0a24-5735-ad45-5911bf8b97a9"
+---
+
+### 3. ARSITEKTUR KODE (Clean Code & Maintainability)
+- Terapkan Service Pattern. JANGAN menulis logika bisnis atau tembak API langsung di dalam API Route / Controller.
+- Pisahkan logika integrasi ke dalam file service khusus:
+  * `src/services/digiflazz.service.ts` -> Mengurus hit API Digiflazz (Cek Saldo, Cek Layanan, Order).
+  * `src/services/duitku.service.ts` -> Mengurus pembuatan invoice dan pengecekan status.
+- Gunakan TypeScript Strict Mode. Semua objek request dan response dari Digiflazz dan Duitku wajib memiliki Interface/Type yang jelas (Jangan gunakan `any`).
+
+---
+
+### 4. MEKANISME REALTIME & ASYNC PROCESS
+- Karena proses transaksi ke Digiflazz membutuhkan waktu (pending), gunakan arsitektur yang tidak memblokir server.
+- Siapkan struktur kode yang mendukung polling status atau integrasi WebSocket (Socket.io) agar ketika webhook Duitku/Digiflazz masuk, status di halaman user berubah secara otomatis dan instan tanpa refresh halaman.
+
+---
+
+### INSTRUKSI TUGAS PERTAMA:
+Kita akan membangun ini secara bertahap (step-by-step) agar tidak terkena limit token dan kode tidak terpotong. 
+
+Sebagai langkah awal, berikan saya:
+1. Struktur Folder (Folder Structure) yang ideal untuk proyek Next.js ini berdasarkan prinsip Clean Code di atas.
+2. Skema Database Prisma (`schema.prisma`) yang mencakup model: User, Balance, Transaction, Product, dan PaymentGatewayLog yang saling berelasi secara aman menggunakan MySQL.
+
+Jangan berikan penjelasan teori yang bertele-tele. Langsung berikan struktur file dan kode yang clean, siap pakai, dan bebas bug. Apakah kamu siap? Jika siap, silakan tampilkan Langkah 1.
